@@ -12,8 +12,6 @@ email-validator  # Required for EmailStr in Pydantic
 pandas
 numpy
 openpyxl
-scikit-learn
-prophet
 
 # Storage
 sqlalchemy>=2.0.0

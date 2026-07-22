@@ -23,30 +23,54 @@ class DatabaseClient:
 
     def __init__(self, database_url: Optional[str] = None, echo: bool = False):
         """
-        Initialize PostgreSQL database connection.
-
-        Args:
-            database_url: PostgreSQL connection string
-                - Format: "postgresql://user:pass@host:5432/dbname"
-            echo: Whether to log SQL statements
+        Initialize database connection, falling back gracefully to SQLite if PostgreSQL not available.
         """
         if database_url is None:
-            # PostgreSQL-only - must be provided
             database_url = os.getenv("DATABASE_URL")
-            if not database_url:
-                raise ValueError("DATABASE_URL must be provided (PostgreSQL only)")
+
+        if not database_url or not database_url.startswith("postgresql"):
+            logger.warning("No PostgreSQL database URL provided or invalid format. Defaulting to SQLite database!")
+            self.is_sqlite = True
+            self.engine = create_engine(
+                "sqlite:///ecosync_fallback.db",
+                connect_args={"check_same_thread": False}
+            )
+            self.SessionLocal = sessionmaker(
+                autocommit=False,
+                autoflush=False,
+                bind=self.engine
+            )
+            self.create_tables()
+            # Seed SQLite if empty
+            try:
+                self.seed_sqlite_fallback()
+            except Exception as se:
+                logger.error(f"Error seeding fallback database: {se}")
+            return
 
         logger.info(f"Initializing database: {database_url.split('://')[0]}")
-
-        # PostgreSQL-only engine creation
-        if not database_url.startswith("postgresql"):
-            raise ValueError(f"Only PostgreSQL is supported. Got: {database_url}")
 
         # Extract username from connection string for schema authorization
         import re
         match = re.search(r'postgresql://([^:]+):', database_url)
         if not match:
-            raise ValueError("Could not extract username from PostgreSQL URL")
+            logger.warning("Could not extract username from PostgreSQL URL. Defaulting to SQLite!")
+            self.is_sqlite = True
+            self.engine = create_engine(
+                "sqlite:///ecosync_fallback.db",
+                connect_args={"check_same_thread": False}
+            )
+            self.SessionLocal = sessionmaker(
+                autocommit=False,
+                autoflush=False,
+                bind=self.engine
+            )
+            self.create_tables()
+            try:
+                self.seed_sqlite_fallback()
+            except Exception as se:
+                logger.error(f"Error seeding fallback database: {se}")
+            return
 
         self.pg_username = match.group(1)
         self.schema_name = "ecosync"  # Our custom schema
@@ -54,6 +78,7 @@ class DatabaseClient:
         # Set search_path to use our schema
         connect_args = {"options": f"-c search_path={self.schema_name},public"}
         logger.info(f"PostgreSQL: Will use schema '{self.schema_name}' with user '{self.pg_username}'")
+
 
         # Initialize database schema or fallback to SQLite
         try:
