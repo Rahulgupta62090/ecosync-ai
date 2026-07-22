@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSync AI — Circular Economy & B2B Recycler Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #080c14;
+            --bg-glass: rgba(17, 24, 39, 0.65);
+            --bg-card-hover: rgba(30, 42, 66, 0.85);
+            --accent-green: #10b981;
+            --accent-green-hover: #059669;
+            --accent-teal: #06b6d4;
+            --accent-yellow: #f59e0b;
+            --text-main: #f9fafb;
+            --text-sub: #9ca3af;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --shadow-glow: 0 0 25px rgba(16, 185, 129, 0.25);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(16, 185, 129, 0.1) 0px, transparent 40%),
+                radial-gradient(at 90% 90%, rgba(6, 182, 212, 0.1) 0px, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1240px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Portal Login Page */
+        #login-portal {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .login-header {
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-teal));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            margin: 0 auto 16px auto;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+        }
+
+        .login-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .login-header p {
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        .role-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .role-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            color: var(--text-sub);
+        }
+
+        .role-tab.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #fff;
+            border: 1px solid var(--accent-green);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            text-transform: uppercase;
+        }
+
+        .input-field {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-green);
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 28px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-teal));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .logo-text h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-hover));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            color: white;
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        /* Step-by-Step Interactive Board */
+        .step-board {
+            display: grid;
+            grid-template-columns: 1.1fr 0.8fr 1.1fr;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .step-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 36px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.04);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .step-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Form Styling */
+        .quick-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-row label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            text-transform: uppercase;
+        }
+
+        .select-input, .text-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        .select-input:focus, .text-input:focus {
+            border-color: var(--accent-green);
+        }
+
+        /* Central Pulse Button */
+        .pulse-hub {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .pulse-btn {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-teal));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .pulse-btn::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-green);
+            opacity: 0.5;
+            animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .pulse-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 45px rgba(16, 185, 129, 0.6);
+        }
+
+        .pulse-label {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .mini-console {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #10b981;
+            width: 100%;
+            max-height: 120px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Matches list */
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            max-height: 380px;
+        }
+
+        .match-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .match-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .badge-web {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-teal);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .badge-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-yellow);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-approved {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .match-body {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        .match-body strong {
+            color: white;
+        }
+
+        .price-tag {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-top: 4px;
+        }
+
+        .btn-approve {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-hover));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        /* Bottom metrics grid */
+        .metrics-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .metric-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .metric-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .metric-info h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            letter-spacing: 0.5px;
+        }
+
+        .metric-info p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Tables */
+        .table-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .table-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recent-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .recent-table th {
+            text-align: left;
+            padding: 10px 14px;
+            color: var(--text-sub);
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .recent-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .recent-table tr:hover td {
+            background: rgba(255,255,255,0.01);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Portal Login Screen -->
+    <div id="login-portal">
+        <div class="login-header">
+            <div class="login-logo">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h1>EcoSync AI Portal</h1>
+            <p>Select your profile and access the marketplace</p>
+        </div>
+
+        <div class="role-tabs">
+            <div class="role-tab active" id="tab-industry" onclick="setRole('industry')">
+                <i class="fa-solid fa-industry"></i> Industry Plant
+            </div>
+            <div class="role-tab" id="tab-recycler" onclick="setRole('recycler')">
+                <i class="fa-solid fa-recycle"></i> Circular Recycler
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label id="user-label">Plant Manager Username</label>
+            <input type="text" id="username" class="input-field" value="admin_mumbai">
+        </div>
+
+        <div class="input-group">
+            <label>Access Code</label>
+            <input type="password" id="password" class="input-field" value="••••••••">
+        </div>
+
+        <button class="btn btn-primary" onclick="login()" style="justify-content: center; font-size: 14px; padding: 14px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard
+        </button>
+    </div>
+
+    <!-- Main Workspace (Hidden by Default) -->
+    <div class="app-container" id="workspace-container" style="display: none;">
+        
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-badge">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 id="portal-title">EcoSync AI — Plant Manager</h1>
+                    <p id="portal-sub">Industrial waste redirection & dynamic carbon accounting</p>
+                </div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+                <div class="grade-badge">
+                    <i class="fa-solid fa-medal"></i> Grade: A+ Zero Waste
+                </div>
+                <button class="btn btn-danger" onclick="logout()">
+                    <i class="fa-solid fa-power-off"></i> Log Out
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Step-by-Step Flow -->
+        <div class="step-board">
+            
+            <!-- Column 1: Inputs (Factory logs / Buyer demands) -->
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-title" id="col1-title">
+                    <i class="fa-solid fa-industry" style="color: var(--accent-teal);"></i> 
+                    Factory Waste Input
+                </div>
+                
+                <!-- Industry Form -->
+                <form class="quick-form" id="form-industry" onsubmit="submitWasteForm(event)">
+                    <div class="form-row">
+                        <label>Select Byproduct</label>
+                        <select id="waste-material" class="select-input" onchange="toggleCustomMaterialInput()">
+                            <option value="Polyethylene Terephthalate (PET)">PET Polymer Plastic</option>
+                            <option value="High-Density Polyethylene (HDPE)">HDPE Plastic Grade</option>
+                            <option value="Aluminum Scrap & Offcuts">Scrap Aluminum Sheet</option>
+                            <option value="Cellulose Pulp Sludge">Cellulose Sludge Pulp</option>
+                            <option value="Mixed Glass Cullet">Mixed Glass Cullet</option>
+                            <option value="sugarcane waste">Sugarcane bagasse waste</option>
+                            <option value="custom">Custom Byproduct...</option>
+                        </select>
+                    </div>
+                    <div class="form-row" id="custom-material-row" style="display: none;">
+                        <label>Custom Byproduct Name</label>
+                        <input type="text" id="custom-waste-material" class="text-input" placeholder="e.g. Fly Ash, Chemical Sludge">
+                    </div>
+                    <div class="form-row">
+                        <label>Facility Name / City</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="facility-name" class="text-input" value="Mumbai Polymers, MH" required>
+                            <button type="button" class="btn btn-secondary" onclick="detectLiveLocation('facility-name')" style="padding: 8px 12px; white-space: nowrap;">
+                                <i class="fa-solid fa-location-crosshairs"></i> Detect
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label>Byproduct Weight (kg)</label>
+                        <input type="number" id="waste-qty" class="text-input" placeholder="Enter weight in kg" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                        <i class="fa-solid fa-circle-plus"></i> Add Byproduct Log
+                    </button>
+                </form>
+
+                <!-- Recycler Form (Hidden by default) -->
+                <form class="quick-form" id="form-recycler" onsubmit="submitDemandForm(event)" style="display: none;">
+                    <div class="form-row">
+                        <label>Company Name</label>
+                        <input type="text" id="demand-company" class="text-input" value="Delhi Agro-Circular Solutions" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Required Material Input</label>
+                        <input type="text" id="demand-material" class="text-input" placeholder="e.g. sugarcane waste" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Monthly Target (kg)</label>
+                        <input type="number" id="demand-qty" class="text-input" placeholder="5000" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Max Price Willing (₹/kg)</label>
+                        <input type="number" step="0.1" id="demand-price" class="text-input" placeholder="10.0" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Location Hub / Coordinates</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="demand-location" class="text-input" value="Delhi, DL" required>
+                            <button type="button" class="btn btn-secondary" onclick="detectLiveLocation('demand-location')" style="padding: 8px 12px; white-space: nowrap;">
+                                <i class="fa-solid fa-location-crosshairs"></i> Detect
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                        <i class="fa-solid fa-bullhorn"></i> Register Sourcing Demand
+                    </button>
+                </form>
+            </div>
+
+            <!-- Column 2: Agent Orchestrator -->
+            <div class="step-card" style="align-items: center;">
+                <div class="step-number">02</div>
+                <div class="step-title">
+                    <i class="fa-solid fa-network-wired" style="color: var(--accent-green);"></i>
+                    AI Orchestration
+                </div>
+                <div class="pulse-hub">
+                    <button class="pulse-btn" id="run-pipeline-btn" onclick="triggerPipeline()">
+                        <i class="fa-solid fa-bolt"></i>
+                    </button>
+                    <div class="pulse-label">Click Pulse Button<br><span style="font-size: 11px; color: var(--text-sub); font-weight: normal;">To match with circular buyers</span></div>
+                    
+                    <div class="mini-console" id="agent-console">
+                        <div>[System] Ready for matching.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3: Matches -->
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-title" id="col3-title">
+                    <i class="fa-solid fa-handshake" style="color: var(--accent-yellow);"></i>
+                    Proposed B2B Matches
+                </div>
+                <div class="matches-list" id="deals-list">
+                    <p style="color: var(--text-sub); text-align: center; font-size:12px; margin-top:20px;">No proposed matches yet.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Metrics cards -->
+        <div class="metrics-board">
+            <div class="metric-card">
+                <div class="metric-icon" style="color: var(--accent-teal); background: rgba(6, 182, 212, 0.1);">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                </div>
+                <div class="metric-info">
+                    <h4>Avoided Carbon (Scope 3)</h4>
+                    <p id="metric-co2">0.0 MT</p>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon" style="color: var(--accent-yellow); background: rgba(245, 158, 11, 0.1);">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+                <div class="metric-info">
+                    <h4>Landfill Fees Saved</h4>
+                    <p id="metric-savings">₹0</p>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon" style="color: var(--accent-green); background: rgba(16, 185, 129, 0.1);">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                </div>
+                <div class="metric-info">
+                    <h4>Circular Economy Rate</h4>
+                    <p id="metric-rate">0.0%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ledgers Table -->
+        <div class="table-card">
+            <h3 id="table-card-title"><i class="fa-solid fa-clipboard-list" style="color: var(--accent-teal);"></i> Factory Ingestion Ledger</h3>
+            <div style="overflow-x: auto;">
+                <table class="recent-table">
+                    <thead id="table-header-row">
+                        <tr>
+                            <th>Log ID</th>
+                            <th>Facility</th>
+                            <th>Material Type</th>
+                            <th>Byproduct Weight</th>
+                            <th>Ingestion Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr><td colspan="5" style="text-align: center; color: var(--text-sub);">No records found.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let currentRole = 'industry';
+
+        function setRole(role) {
+            currentRole = role;
+            document.getElementById('tab-industry').classList.toggle('active', role === 'industry');
+            document.getElementById('tab-recycler').classList.toggle('active', role === 'recycler');
+            
+            const label = document.getElementById('user-label');
+            const userField = document.getElementById('username');
+            if (role === 'industry') {
+                label.innerText = "Plant Manager Username";
+                userField.value = "admin_mumbai";
+            } else {
+                label.innerText = "Recycler Account Sourcing ID";
+                userField.value = "delhi_agro_buyer";
+            }
+        }
+
+        function toggleCustomMaterialInput() {
+            const selectVal = document.getElementById('waste-material').value;
+            const customRow = document.getElementById('custom-material-row');
+            customRow.style.display = selectVal === 'custom' ? 'block' : 'none';
+        }
+
+        function detectLiveLocation(targetId) {
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser.");
+                return;
+            }
+            const input = document.getElementById(targetId);
+            const originalVal = input.value;
+            input.value = "Detecting...";
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(4);
+                    const lon = position.coords.longitude.toFixed(4);
+                    input.value = `${lat}, ${lon}`;
+                },
+                (error) => {
+                    alert("Location detection failed. Please enter location manually (e.g. Mumbai, MH).");
+                    input.value = originalVal;
+                },
+                { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+            );
+        }
+
+        function login() {
+            document.getElementById('login-portal').style.display = 'none';
+            document.getElementById('workspace-container').style.display = 'flex';
+            
+            if (currentRole === 'industry') {
+                document.getElementById('portal-title').innerText = 'EcoSync AI — Plant Manager Portal';
+                document.getElementById('portal-sub').innerText = 'Industrial waste redirection & dynamic carbon accounting';
+                document.getElementById('col1-title').innerHTML = '<i class="fa-solid fa-industry" style="color: var(--accent-teal);"></i> Factory Waste Input';
+                document.getElementById('col3-title').innerHTML = '<i class="fa-solid fa-handshake" style="color: var(--accent-yellow);"></i> Proposed B2B Matches';
+                document.getElementById('form-industry').style.display = 'flex';
+                document.getElementById('form-recycler').style.display = 'none';
+                document.getElementById('table-card-title').innerHTML = '<i class="fa-solid fa-clipboard-list" style="color: var(--accent-teal);"></i> Factory Ingestion Ledger';
+            } else {
+                document.getElementById('portal-title').innerText = 'EcoSync AI — Recycler Portal';
+                document.getElementById('portal-sub').innerText = 'Circular procurement & raw material buyer desk';
+                document.getElementById('col1-title').innerHTML = '<i class="fa-solid fa-recycle" style="color: var(--accent-teal);"></i> Circular Buyer Sourcing';
+                document.getElementById('col3-title').innerHTML = '<i class="fa-solid fa-file-contract" style="color: var(--accent-yellow);"></i> Active Sourcing Contracts';
+                document.getElementById('form-industry').style.display = 'none';
+                document.getElementById('form-recycler').style.display = 'flex';
+                document.getElementById('table-card-title').innerHTML = '<i class="fa-solid fa-clipboard-list" style="color: var(--accent-teal);"></i> Active Sourcing Requirements';
+            }
+            
+            fetchDashboardData();
+        }
+
+        function logout() {
+            document.getElementById('workspace-container').style.display = 'none';
+            document.getElementById('login-portal').style.display = 'flex';
+        }
+
+        async function fetchDashboardData() {
+            try {
+                // Fetch Logs
+                const logsRes = await fetch('/api/waste-logs');
+                const logs = await logsRes.json();
+
+                // Fetch Deals
+                const dealsRes = await fetch('/api/deals');
+                const deals = await dealsRes.json();
+
+                // Fetch Compliance Metrics
+                const compRes = await fetch('/api/compliance');
+                const comp = await compRes.json();
+                
+                renderMetrics(comp, logs, deals);
+                renderDeals(deals);
+                fetchAgentLogs();
+
+                if (currentRole === 'industry') {
+                    renderLogsTable(logs);
+                } else {
+                    const demandsRes = await fetch('/api/buyer-demands');
+                    const demands = await demandsRes.json();
+                    renderDemandsTable(demands);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderLogsTable(logs) {
+            const row = document.getElementById('table-header-row');
+            row.innerHTML = `
+                <th>Log ID</th>
+                <th>Facility</th>
+                <th>Material Type</th>
+                <th>Byproduct Weight</th>
+                <th>Ingestion Status</th>
+            `;
+            const tbody = document.getElementById('table-body');
+            if (!logs || logs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-sub);">No logs recorded.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = logs.map(l => {
+                const statusClass = l.status === 'Pending' ? 'badge-pending' : 'badge-approved';
+                return `
+                    <tr>
+                        <td><strong>${l.log_id}</strong></td>
+                        <td>${l.facility_name}</td>
+                        <td><span style="color: var(--accent-teal); font-weight:600;">${l.material_type}</span></td>
+                        <td>${parseFloat(l.waste_byproduct_kg).toLocaleString()} kg</td>
+                        <td><span class="badge ${statusClass}">${l.status}</span></td>
+                    </tr>
+                `;
+            }).reverse().join('');
+        }
+
+        function renderDemandsTable(demands) {
+            const row = document.getElementById('table-header-row');
+            row.innerHTML = `
+                <th>Demand ID</th>
+                <th>Recycling Company</th>
+                <th>Required Input</th>
+                <th>Monthly Target (kg)</th>
+                <th>Max Target Price</th>
+            `;
+            const tbody = document.getElementById('table-body');
+            if (!demands || demands.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-sub);">No sourcing demands registered.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = demands.map(d => `
+                <tr>
+                    <td><strong>${d.demand_id}</strong></td>
+                    <td>${d.company_name}</td>
+                    <td><span style="color: var(--accent-teal); font-weight:600;">${d.required_material}</span></td>
+                    <td>${parseFloat(d.monthly_quantity_kg).toLocaleString()} kg</td>
+                    <td>₹${parseFloat(d.max_price_per_kg).toFixed(2)}/kg</td>
+                </tr>
+            `).reverse().join('');
+        }
+
+        function renderDeals(deals) {
+            const list = document.getElementById('deals-list');
+            if (!deals || deals.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-sub); text-align: center; font-size:12px; margin-top:20px;">No proposed matches yet.</p>';
+                return;
+            }
+
+            // Create comparison table header
+            let comparisonHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-size:11px; color:var(--accent-teal); text-transform:uppercase; margin-bottom:8px;"><i class="fa-solid fa-scale-balanced"></i> Side-by-Side Comparison Matrix</h4>
+                    <div style="overflow-x:auto; background: rgba(0,0,0,0.25); border-radius:12px; border:1px solid var(--border-glass);">
+                        <table class="recent-table" style="font-size:11px; margin-bottom:0;">
+                            <thead>
+                                <tr>
+                                    <th>Recycler</th>
+                                    <th>Distance</th>
+                                    <th>Rate (₹)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+
+            let bestPriceDeal = null;
+            let bestDistanceDeal = null;
+
+            deals.forEach(d => {
+                const isPending = d.status === 'Pending_Approval';
+                const dist = d.distance_km || 120;
+                const rate = d.agreed_price_per_kg || 10.0;
+
+                if (!bestPriceDeal || rate > bestPriceDeal.agreed_price_per_kg) {
+                    bestPriceDeal = d;
+                }
+                if (!bestDistanceDeal || dist < (bestDistanceDeal.distance_km || 120)) {
+                    bestDistanceDeal = d;
+                }
+
+                comparisonHTML += `
+                    <tr>
+                        <td><strong>${d.buyer_name}</strong></td>
+                        <td>${dist} km</td>
+                        <td style="color: var(--accent-green); font-weight:700;">₹${parseFloat(rate).toFixed(1)}/kg</td>
+                        <td>
+                            ${isPending ? `
+                                <button class="btn" style="padding:4px 8px; font-size:9px; background:linear-gradient(135deg, var(--accent-teal), #0891b2); color:#fff;" onclick="approveDeal('${d.deal_id}')">Select Match</button>
+                            ` : `
+                                <span style="color:var(--accent-green); font-weight:700; font-size:10px;"><i class="fa-solid fa-circle-check"></i> Selected</span>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            comparisonHTML += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            // AI Scenario Dialogue
+            let aiAdvisorHTML = '';
+            if (deals.length > 0 && bestPriceDeal && bestDistanceDeal) {
+                aiAdvisorHTML = `
+                    <div style="background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.2); border-radius:14px; padding:14px; font-size:12px; line-height:1.5; color:var(--text-main); margin-bottom: 20px;">
+                        <div style="font-weight:700; color:var(--accent-teal); margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-brain"></i> AI Circular Procurement Advisor
+                        </div>
+                        <p style="margin-bottom:8px; color:var(--text-sub);">Comparing matched recycling partners for your waste output:</p>
+                        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
+                            <div>
+                                <span class="badge" style="background:rgba(245,158,11,0.15); color:var(--accent-yellow);">💰 Highest Payout</span>
+                                <strong>${bestPriceDeal.buyer_name}</strong> at ₹${parseFloat(bestPriceDeal.agreed_price_per_kg).toFixed(2)}/kg
+                            </div>
+                            <div>
+                                <span class="badge" style="background:rgba(16,185,129,0.15); color:var(--accent-green);">🌱 Eco-Friendly (Lowest Carbon)</span>
+                                <strong>${bestDistanceDeal.buyer_name}</strong> is only <strong>${bestDistanceDeal.distance_km || 120} km</strong> away.
+                            </div>
+                        </div>
+                        <p style="font-size:11px; color:var(--text-sub); font-style:italic; border-top: 1px solid var(--border-glass); padding-top:6px; margin-top:6px;">
+                            <strong>Scenario Tip:</strong> Choose <strong>${bestPriceDeal.buyer_name}</strong> to maximize cash payout. Select <strong>${bestDistanceDeal.buyer_name}</strong> to minimize transport logistics footprint and lower Scope 3 carbon emissions.
+                        </p>
+                    </div>
+                `;
+            }
+
+            // Deal Cards list
+            let cardsHTML = deals.map(d => {
+                const isPending = d.status === 'Pending_Approval';
+                const statusClass = isPending ? 'badge-pending' : 'badge-approved';
+                const isWebSourced = d.buyer_demand_id && d.buyer_demand_id.startsWith('BUY-EXT');
+                const isPaid = d.escrow_status === 'Paid';
+                const shippingFee = d.shipping_cost || 1500.0;
+                const totalInvoice = (parseFloat(d.total_value) + parseFloat(shippingFee)).toFixed(2);
+                
+                return `
+                    <div class="match-item">
+                        <div class="match-hdr">
+                            <span style="font-weight: 700; color: var(--accent-teal);">${d.deal_id}</span>
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                ${isWebSourced ? `<span class="badge badge-web"><i class="fa-solid fa-globe"></i> Web Sourced</span>` : ''}
+                                <span class="badge ${statusClass}">${d.status}</span>
+                            </div>
+                        </div>
+                        <div class="match-body">
+                            <p><strong>Producer Facility:</strong> ${d.facility_name}</p>
+                            <p><strong>Recycling Partner:</strong> ${d.buyer_name}</p>
+                            <p><strong>Material Match:</strong> ${d.material_type}</p>
+                            <p><strong>Quantity matched:</strong> ${parseFloat(d.quantity_kg).toLocaleString()} kg</p>
+                            <p><strong>Travel Distance:</strong> ${d.distance_km || 120} km</p>
+                            <p><strong>Freight Carrier:</strong> ${d.logistics_carrier || 'Delhivery'}</p>
+                            <p><strong>Est. Shipping Cost:</strong> ₹${parseFloat(shippingFee).toFixed(2)}</p>
+                            <div class="price-tag">Dynamic Price: ₹${parseFloat(d.agreed_price_per_kg).toFixed(2)}/kg</div>
+                        </div>
+                        <div style="margin-top: 6px;">
+                            ${isPending ? `
+                                <button class="btn-approve" onclick="approveDeal('${d.deal_id}')">
+                                    <i class="fa-solid fa-file-signature"></i> Sign Circular Contract
+                                </button>
+                            ` : !isPaid ? `
+                                <button class="btn-approve" onclick="payDeal('${d.deal_id}')" style="background: linear-gradient(135deg, var(--accent-teal), #0284c7);">
+                                    <i class="fa-solid fa-credit-card"></i> Pay Escrow via Stripe (₹${parseFloat(totalInvoice).toLocaleString()})
+                                </button>
+                            ` : `
+                                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-weight:700; color:var(--accent-green); font-size:12px; padding: 6px; background: rgba(16,185,129,0.08); border-radius:10px; border: 1px solid rgba(16,185,129,0.2);">
+                                    <div><i class="fa-solid fa-truck-ramp-box"></i> Paid & In Transit</div>
+                                    <div style="font-size:10px; color:var(--text-sub); font-weight:normal;">Carrier: ${d.logistics_carrier || 'Delhivery'}</div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).reverse().join('');
+
+            list.innerHTML = comparisonHTML + aiAdvisorHTML + `<h4 style="font-size:11px; color:var(--accent-teal); text-transform:uppercase; margin-bottom:8px;"><i class="fa-solid fa-file-signature"></i> Proposed Contracts</h4>` + cardsHTML;
+        }
+
+        async function payDeal(dealId) {
+            try {
+                const res = await fetch(`/api/deals/${dealId}/pay`, { method: 'POST' });
+                if (res.ok) {
+                    alert("Stripe Payment Escrow Processed! Freight carrier scheduled for pickup.");
+                    fetchDashboardData();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderMetrics(compData, logs, deals) {
+            const m = compData.metrics || {};
+            const totalDiverted = parseFloat(m.total_waste_diverted_kg || 0);
+            const co2MT = m.scope3_supply_chain_co2_mt || (totalDiverted * 1.85 / 1000).toFixed(2);
+            const savingsINR = m.landfill_tax_saved_usd || (totalDiverted * 8.0).toFixed(0);
+
+            document.getElementById('metric-co2').innerText = `${co2MT} MT`;
+            document.getElementById('metric-savings').innerText = `₹${parseInt(savingsINR).toLocaleString()}`;
+            document.getElementById('metric-rate').innerText = `${m.circular_rate_percent || 0.0}%`;
+        }
+
+        async function submitWasteForm(event) {
+            event.preventDefault();
+            let material = document.getElementById('waste-material').value;
+            if (material === 'custom') {
+                material = document.getElementById('custom-waste-material').value;
+            }
+
+            const payload = {
+                facility_name: document.getElementById('facility-name').value,
+                production_line: "Line 1",
+                material_input: "Raw Stock",
+                output_good_kg: 5000.0,
+                waste_byproduct_kg: parseFloat(document.getElementById('waste-qty').value),
+                material_type: material
+            };
+
+            try {
+                const res = await fetch('/api/waste-logs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    document.getElementById('waste-qty').value = '';
+                    fetchDashboardData();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function submitDemandForm(event) {
+            event.preventDefault();
+            const payload = {
+                company_name: document.getElementById('demand-company').value,
+                required_material: document.getElementById('demand-material').value,
+                monthly_quantity_kg: parseFloat(document.getElementById('demand-qty').value),
+                max_price_per_kg: parseFloat(document.getElementById('demand-price').value),
+                location: document.getElementById('demand-location').value,
+                contact_email: "sourcing@circular.co.in"
+            };
+
+            try {
+                const res = await fetch('/api/buyer-demands', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    document.getElementById('demand-material').value = '';
+                    document.getElementById('demand-qty').value = '';
+                    document.getElementById('demand-price').value = '';
+                    fetchDashboardData();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function approveDeal(dealId) {
+            try {
+                const res = await fetch(`/api/deals/${dealId}/approve`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'approve' })
+                });
+                if (res.ok) {
+                    fetchDashboardData();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function fetchAgentLogs() {
+            try {
+                const res = await fetch('/api/agent-logs');
+                const data = await res.json();
+                const consoleDiv = document.getElementById('agent-console');
+                if (data.logs && data.logs.length > 0) {
+                    consoleDiv.innerHTML = data.logs.map(log => `
+                        <div>
+                            <span style="color: #6b7280;">[${log.timestamp.split(' ')[1] || log.timestamp}]</span>
+                            <strong>${log.agent.split(' ')[0]}:</strong> 
+                            <span style="color: ${log.level === 'SUCCESS' ? '#10b981' : log.level === 'PREDICT' ? '#f59e0b' : '#e5e7eb'};">${log.message}</span>
+                        </div>
+                    `).join('');
+                    consoleDiv.scrollTop = consoleDiv.scrollHeight;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function triggerPipeline() {
+            const btn = document.getElementById('run-pipeline-btn');
+            btn.innerHTML = '<span class="spinner"></span>';
+            btn.disabled = true;
+
+            const logInterval = setInterval(fetchAgentLogs, 1000);
+
+            try {
+                const res = await fetch('/api/orchestrate', { method: 'POST' });
+                if (res.ok) {
+                    await fetchDashboardData();
+                }
+            } catch (err) {
+                console.error(err);
+            } finally {
+                clearInterval(logInterval);
+                fetchAgentLogs();
+                btn.innerHTML = '<i class="fa-solid fa-bolt"></i>';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
