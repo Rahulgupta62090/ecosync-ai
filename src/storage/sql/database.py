@@ -28,6 +28,10 @@ class DatabaseClient:
         if database_url is None:
             database_url = os.getenv("DATABASE_URL")
 
+        # Convert Render/Heroku postgres:// schema to SQLAlchemy postgresql:// schema
+        if database_url and database_url.startswith("postgres://"):
+            database_url = database_url.replace("postgres://", "postgresql://", 1)
+
         if not database_url or not database_url.startswith("postgresql"):
             logger.warning("No PostgreSQL database URL provided or invalid format. Defaulting to SQLite database!")
             self.is_sqlite = True
