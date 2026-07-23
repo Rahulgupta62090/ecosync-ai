@@ -13,7 +13,7 @@ import logging
 import pandas as pd
 
 from .models import Base, WasteLogDB, ShipmentDB, InventoryDB, FinancialTransactionDB, OrdersDB, BuyerDemandDB, DealDB, ComplianceReportDB
-from ...data.models import WasteLog, Shipment, InventoryItem, FinancialTransaction, BuyerDemand, Deal, ComplianceReport
+from src.data.models import WasteLog, Shipment, InventoryItem, FinancialTransaction, BuyerDemand, Deal, ComplianceReport
 
 logger = logging.getLogger(__name__)
 
@@ -130,7 +130,7 @@ class DatabaseClient:
                 return
             
             logger.info("Seeding SQLite fallback database from factory CSVs...")
-            from ...data.ingestion.loaders import EcoSyncDataLoader
+            from src.data.ingestion.loaders import EcoSyncDataLoader
             loader = EcoSyncDataLoader()
             waste_logs = loader.load_factory_logs()
             buyer_demands = loader.load_buyer_demands()

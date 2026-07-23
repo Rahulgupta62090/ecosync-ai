@@ -12,9 +12,9 @@ from langgraph.graph import StateGraph, END
 from pydantic import BaseModel, Field
 
 from .base import BaseAgent, BaseAgentState, get_default_llm, record_agent_log
-from ..data.models import AgentResult
-from ..storage.sql.database import DatabaseClient
-from ..storage.vector.chromadb_client import EcoSyncVectorStore
+from src.data.models import AgentResult
+from src.storage.sql.database import DatabaseClient
+from src.storage.vector.chromadb_client import EcoSyncVectorStore
 
 logger = logging.getLogger(__name__)
 
@@ -120,7 +120,7 @@ class IngestionAgent(BaseAgent):
         flagged = []
 
         with self.db.get_session() as session:
-            from ..storage.sql.models import WasteLogDB
+            from src.storage.sql.models import WasteLogDB
             for log in raw_logs:
                 waste_kg = float(log.get('waste_byproduct_kg', 0))
                 # Flag if waste >= 500kg or explicitly marked Pending

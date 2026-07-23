@@ -14,8 +14,8 @@ from langgraph.graph import StateGraph, END
 from opik import track
 from opik.integrations.langchain import OpikTracer
 
-from ..agents.base import BaseAgent, AgentRegistry, get_default_llm
-from ..data.models import AgentResult
+from src.agents.base import BaseAgent, AgentRegistry, get_default_llm
+from src.data.models import AgentResult
 
 logger = logging.getLogger(__name__)
 
