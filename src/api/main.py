@@ -41,13 +41,14 @@ app = FastAPI(
 )
 
 # Initialize Database
-postgres_user = os.getenv("POSTGRES_USER", "ecosync")
-postgres_password = os.getenv("POSTGRES_PASSWORD", "ecosync123")
-postgres_db = os.getenv("POSTGRES_DB", "ecosync")
-postgres_host = os.getenv("POSTGRES_HOST", "127.0.0.1")
-postgres_port = os.getenv("POSTGRES_PORT", "5432")
-
-database_url = f"postgresql://{postgres_user}:{postgres_password}@{postgres_host}:{postgres_port}/{postgres_db}"
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    postgres_user = os.getenv("POSTGRES_USER", "ecosync")
+    postgres_password = os.getenv("POSTGRES_PASSWORD", "ecosync123")
+    postgres_db = os.getenv("POSTGRES_DB", "ecosync")
+    postgres_host = os.getenv("POSTGRES_HOST", "127.0.0.1")
+    postgres_port = os.getenv("POSTGRES_PORT", "5432")
+    database_url = f"postgresql://{postgres_user}:{postgres_password}@{postgres_host}:{postgres_port}/{postgres_db}"
 
 try:
     db = DatabaseClient(database_url=database_url)
