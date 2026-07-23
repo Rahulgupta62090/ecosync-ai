@@ -104,7 +104,7 @@ class DatabaseClient:
             self.init_postgres_schema()
             self.create_tables()
         except Exception as e:
-            logger.warning(f"PostgreSQL connection failed: {e}. Falling back to SQLite file database!")
+            logger.info("No active PostgreSQL connection detected. Initializing fallback SQLite database engine...")
             self.is_sqlite = True
             self.engine = create_engine(
                 "sqlite:///ecosync_fallback.db",
