@@ -20,7 +20,7 @@ load_dotenv()
 if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-from ..storage.sql.database import DatabaseClient
+from src.storage.sql.database import DatabaseClient
 
 app = FastAPI(
     title="EcoSync AI API",
@@ -49,7 +49,7 @@ def get_vector_store():
     global vector_store
     if vector_store is None:
         try:
-            from ..storage.vector.chromadb_client import EcoSyncVectorStore
+            from src.storage.vector.chromadb_client import EcoSyncVectorStore
             vector_store = EcoSyncVectorStore()
         except Exception as e:
             print(f"Warning: Vector store init skipped: {e}")
@@ -59,8 +59,8 @@ def get_vector_store():
 def get_supervisor():
     if not db:
         raise HTTPException(status_code=500, detail="Database connection not available")
-    from ..agents import AgentRegistry, IngestionAgent, MarketplaceAgent, ComplianceAgent
-    from ..supervisor.orchestrator import SupervisorAgent
+    from src.agents import AgentRegistry, IngestionAgent, MarketplaceAgent, ComplianceAgent
+    from src.supervisor.orchestrator import SupervisorAgent
 
     vs = get_vector_store()
     registry = AgentRegistry()
@@ -118,7 +118,7 @@ def create_waste_log(payload: WasteLogPayload):
     import random
     log_id = f"LOG-{random.randint(1007, 9999)}"
     
-    from ..storage.sql.models import WasteLogDB
+    from src.storage.sql.models import WasteLogDB
     with db.get_session() as session:
         new_log = WasteLogDB(
             log_id=log_id,
@@ -150,7 +150,7 @@ def list_buyer_demands():
     if not db:
         raise HTTPException(status_code=500, detail="Database unavailable")
     
-    from ..storage.sql.models import BuyerDemandDB
+    from src.storage.sql.models import BuyerDemandDB
     with db.get_session() as session:
         demands = session.query(BuyerDemandDB).all()
         return [
@@ -176,7 +176,7 @@ def create_buyer_demand(payload: BuyerDemandPayload):
     import random
     demand_id = f"BUY-{random.randint(2007, 9999)}"
     
-    from ..storage.sql.models import BuyerDemandDB
+    from src.storage.sql.models import BuyerDemandDB
     with db.get_session() as session:
         new_demand = BuyerDemandDB(
             demand_id=demand_id,
@@ -229,7 +229,7 @@ def pay_deal_escrow(deal_id: str):
     if not db:
         raise HTTPException(status_code=500, detail="Database unavailable")
     
-    from ..storage.sql.models import DealDB
+    from src.storage.sql.models import DealDB
     with db.get_session() as session:
         deal = session.query(DealDB).filter(DealDB.deal_id == deal_id).first()
         if not deal:
@@ -240,7 +240,7 @@ def pay_deal_escrow(deal_id: str):
         session.commit()
         
         # Record a log step
-        from ..agents.base import record_agent_log
+        from src.agents.base import record_agent_log
         record_agent_log("System", "SUCCESS", f"Escrow Payment received for {deal_id}. Sourced carrier {deal.logistics_carrier} booked for transport.")
         
     return {"success": True, "deal_id": deal_id, "escrow_status": "Paid"}
@@ -250,7 +250,7 @@ def pay_deal_escrow(deal_id: str):
 @app.get("/api/agent-logs")
 def get_agent_logs():
     """Return live execution logs for multi-agent activity stream"""
-    from ..agents.base import agent_execution_logs
+    from src.agents.base import agent_execution_logs
     if not agent_execution_logs:
         return {
             "logs": [
@@ -350,7 +350,7 @@ def run_orchestration(query: Optional[str] = None):
         raise HTTPException(status_code=500, detail="Database unavailable")
 
     # Clear old pending matches to ensure fresh real-time web sourcing matches
-    from ..storage.sql.models import DealDB
+    from src.storage.sql.models import DealDB
     try:
         with db.get_session() as session:
             session.query(DealDB).filter(DealDB.status == "Pending_Approval").delete()
@@ -358,7 +358,7 @@ def run_orchestration(query: Optional[str] = None):
     except Exception as de:
         print(f"Warning: could not clear old pending deals: {de}")
 
-    from ..agents.base import agent_execution_logs, record_agent_log
+    from src.agents.base import agent_execution_logs, record_agent_log
     agent_execution_logs.clear()
     record_agent_log("System", "INFO", "Initializing Multi-Agent Pipeline...")
 
