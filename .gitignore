@@ -10,7 +10,8 @@ __pycache__/
 .claude/
 
 # data
-data/
+/data/
+
 
 # Distribution / packaging
 .Python
